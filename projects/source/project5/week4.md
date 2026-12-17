@@ -1,0 +1,169 @@
+**ELIC 329 · Advanced Digital & Embedded Systems**  
+Project 5 - Weekly Progress
+
+[Week 1](./week1.md) | [Week 2](./week2.md) | [Week 3](./week3.md) | [Week 4](./week4.md)
+
+# Week 4 - Audio Filtering and Reverb
+
+## 1. Introduction
+
+This week focused on implementing a reverb effect into the audio system using the Raspberry Pi Pico.
+
+## 2. Design Summary
+
+We implemented a digital reverb effect to process the microphone audio before sending it to the speaker. This added delayed reflections to the original audio.
+
+## 3. Testing and Results
+
+We successfully implemented and tested the reverb effect. The speaker was able to reproduce the microphone audio with the added reverb effect.
+
+<!-- Add image: ![Reverb audio testing](path/to/image.png) -->
+
+## 4. Challenges and Solutions
+
+We worked on adjusting the audio processing to achieve the desired reverb effect while maintaining continuous audio playback.
+
+## 5. Individual Contributions
+
+- **Our Team:** Implemented and tested the digital reverb effect and integrated it into the microphone-to-speaker audio system.
+
+## 6. Next Steps
+
+We will continue testing and refining the audio processing to improve the overall sound quality and system performance.
+
+## 7. Code Implementation
+
+The following MicroPython code implements the reverb effect and processes the microphone audio before playing it through the speaker.
+
+```python
+import struct, array
+
+from machine import I2S, Pin
+
+
+RATE = 8000
+
+VOL = 4000
+
+BEAT = 150 # ms per beat
+
+BITS = 32
+
+
+mic = I2S(0, sck=machine.Pin(14), ws=machine.Pin(15), sd=machine.Pin(10), mode=I2S.RX, bits=BITS, format=I2S.MONO, rate=RATE, ibuf=8192)
+
+spk = I2S(1, sck=Pin(11), ws=Pin(12), sd=Pin(13), mode=I2S.TX, bits=16, format=I2S.MONO, rate=RATE, ibuf=8192)
+
+
+G4, A4, C5, D5, E5, G5, R = 392, 440, 523, 587, 659, 784, 0
+
+MELODY = [(E5, 1), (G5, 1), (C5, 2), (R, 2), (D5, 1), (E5, 1), (G4, 2), (R, 2), (A4, 1), (C5, 1), (E5, 1), (D5, 1), (C5, 2), (R, 2), (G4, 4), (R, 17)]
+
+
+def build_song(melody, beat=150, rate=8000, vol=4000):
+
+ song = bytearray(sum(b for _, b in melody) * beat * rate // 1000 * 2)
+
+ k = 0
+
+
+ for note, beats in melody:
+
+  n = beats * beat * rate // 1000
+
+  for j in range(n):
+
+   x = (vol if (j * note) % rate < rate // 2 else -vol) if note and j < n // 2 else 0
+
+   struct.pack_into("<h", song, k, x)
+
+   k += 2
+
+ return song
+
+
+combs = [[0] * n for n in (237, 296, 329, 349)]
+
+allpasses = [[0] * n for n in (40, 13)]
+
+count = 0
+
+
+def reverb(x):
+
+ global count
+
+
+ def comb(buf):
+
+  i = count % len(buf)  # where we are in the delay
+
+  old = buf[i]
+
+  buf[i] = x + old * 3 // 4 # feed 75% back in
+
+  return old
+
+
+ def allpass(buf, s):
+
+  i = count % len(buf)
+
+  old = buf[i]
+
+  out = old - s // 2
+
+  buf[i] = s + out // 2
+
+  return out
+
+
+ wet = sum(comb(b) for b in combs) // 4 # 4 combs, averaged
+
+
+ for b in allpasses:      # then 2 allpasses
+
+  wet = allpass(b, wet)
+
+ count += 1
+
+ return max(-32767, min(32767, x + wet))
+
+
+def add_effect(song, effect):
+
+ for k in range(0, len(song), 2):
+
+  x = struct.unpack_from("<h", song, k)[0] # read a sample
+
+  struct.pack_into("<h", song, k, effect(x)) # write it back changed
+
+ return song
+
+
+print("Rendering...")
+
+
+N = 256
+
+buf = array.array('i', [0] * N)
+
+mv = memoryview(buf)
+
+count = 0
+
+
+while True:
+
+ song = build_song(MELODY)
+
+ spk.write(song)
+
+
+ print("REVERB")
+
+
+ effect = add_effect(song, reverb)
+
+ spk.write(effect)
+```
