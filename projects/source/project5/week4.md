@@ -13,15 +13,26 @@ This week focused on implementing a reverb effect into the audio system using th
 
 We implemented a digital reverb effect to process the microphone audio before sending it to the speaker. This added delayed reflections to the original audio.
 
+This was done by first running the samples through 4 parallel comb filters with varying delays
+After this they are run through 2 consecutive allpass filters 
+
+Together the comb filters add delay and the all-pass filters which combines the echo in one nice smooth sounding reverb.
+
 ## 3. Testing and Results
 
-We successfully implemented and tested the reverb effect. The speaker was able to reproduce the microphone audio with the added reverb effect.
+We successfully implemented and tested the reverb effect. The speaker was able to reproduce the microphone audio with the added reverb effect, With some issues to be mentioned later in the challenges and solutions section
+
 
 <!-- Add image: ![Reverb audio testing](path/to/image.png) -->
 
 ## 4. Challenges and Solutions
 
 We worked on adjusting the audio processing to achieve the desired reverb effect while maintaining continuous audio playback.
+
+We had consistent issues with our microphone so decided for demonstration purposes we hard coded an audio melody in and ran that
+through the reverb effect. 
+
+
 
 ## 5. Individual Contributions
 
@@ -31,9 +42,11 @@ We worked on adjusting the audio processing to achieve the desired reverb effect
 
 We will continue testing and refining the audio processing to improve the overall sound quality and system performance.
 
+We would also like to get the microphone working properly so that we can demonstrate that reverb is working effectively
+
 ## 7. Code Implementation
 
-The following MicroPython code implements the reverb effect and processes the microphone audio before playing it through the speaker.
+The following MicroPython code implements the reverb effect on a simple melody before playing it through the speaker.
 
 ```python
 import struct, array
