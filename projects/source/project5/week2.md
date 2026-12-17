@@ -1,43 +1,77 @@
-# Week 2 – Audio Interface Development
+**ELIC 329 · Advanced Digital & Embedded Systems**  
+Project 5 - Weekly Progress
 
-[← Project 5 Main Page](../project5.md)
+[Week 1](./week1.md) | [Week 2](./week2.md) | [Week 3](./week3.md) | [Week 4](./week4.md)
+
+# Week 2 - Microphone Input and Audio Data
 
 ## 1. Introduction
 
-Briefly introduce the audio acquisition and playback functions developed this week.
-
-This week soldered the microphone,amp and speaker together to begin work on the audio line. We were able to set up the microphone and receive data of I2S
-
-[Write a short paragraph here.]
+This week focused on assembling the microphone circuit and testing audio input using the Raspberry Pi Pico. Our main goal was to successfully read audio data from the microphone and display the captured data through the serial terminal.
 
 ## 2. Design Summary
 
-Explain the microphone and DAC/amplifier connections, I²S pin assignments and configuration, and how audio samples move from input to output. Include a wiring diagram or link and identify important software functions or libraries. Avoid repeating the overall system architecture from the main page.
-
-[Summarize your work here and add links to supporting files.]
+We soldered the microphone components onto the circuit board and connected them to the Raspberry Pi Pico. We then configured the microphone interface to capture audio signals, allowing the microcontroller to receive the incoming data.
 
 ## 3. Testing and Results
 
-Describe tests of microphone input, audio output, and microphone-to-speaker playback. State what you heard or measured and whether audio transfer worked as expected. Link to recordings, screenshots, measurements, or demonstration videos.
+After soldering and assembling the components, we successfully tested the microphone. The Raspberry Pi Pico was able to read the incoming microphone data and display the received audio samples in the serial terminal. This confirmed that the microphone circuit and data communication were working correctly.
 
-[Describe your tests, actual results, and evidence here.]
+<!-- Add image: ![Microphone audio data displayed in serial terminal](path/to/image.png) -->
 
 ## 4. Challenges and Solutions
 
-Describe any audio interface issues (such as no sound, distortion, or configuration errors), how they were addressed, and what remains unresolved.
-
-[Briefly describe challenges and how they were handled.]
+One of the main challenges was assembling and soldering the microphone components and ensuring the connections were correct. We also had to configure the communication interface and verify that the received audio samples were being displayed correctly. These issues were addressed through circuit testing and adjustments to the program.
 
 ## 5. Individual Contributions
 
-For each group member, state the specific tasks completed and provide a link or other evidence of their contribution. Use short bullet points; no table is required.
-
-- **[Member 1]:** [Tasks and evidence]
-- **[Member 2]:** [Tasks and evidence]
-- **[Member 3]:** [Tasks and evidence]
+- **Our Team:** Soldered and assembled the microphone circuit, configured the Raspberry Pi Pico to read microphone data, and successfully displayed the received audio samples in the serial terminal.
 
 ## 6. Next Steps
 
-Identify the next steps for sampling settings and basic digital filtering in Week 3.
+Week 3 will focus on integrating the speaker into the circuit. Our goal is to take the audio captured by the microphone and play it through the speaker, allowing the system to reproduce the captured audio in real time.
 
-[Briefly list the next tasks.]
+## 7. Code Implementation
+
+The following MicroPython code configures the Raspberry Pi Pico to receive audio samples from the microphone using the I²S interface. The samples are stored in a buffer and displayed in the serial terminal.
+
+```python
+import machine
+from machine import I2S
+import array
+
+SAMPLE_RATE = 16000
+BITS = 32
+N = 256
+
+mic = I2S(
+    0,
+    sck=machine.Pin(14),
+    ws=machine.Pin(15),
+    sd=machine.Pin(10),
+    mode=I2S.RX,
+    bits=BITS,
+    format=I2S.MONO,
+    rate=SAMPLE_RATE,
+    ibuf=8192
+)
+
+buf = array.array('i', [0] * N)
+
+print("Microphone input running. Ctrl+C to stop")
+
+try:
+    while True:
+        n = mic.readinto(buf)
+
+        if n > 0:
+            for i in range(n // 4):
+                print(buf[i])
+
+except KeyboardInterrupt:
+    print("Stopped")
+
+finally:
+    mic.deinit()
+```
+
