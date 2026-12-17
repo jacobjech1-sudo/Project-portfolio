@@ -1,41 +1,34 @@
-# Week 1 – System Setup and Environment Verification
+**ELIC 329 · Advanced Digital & Embedded Systems**  
+Project 5 - Weekly Progress
 
-[← Project 5 Main Page](../project5.md)
+[Week 1](./week1.md) | [Week 2](./week2.md) | [Week 3](./week3.md) | [Week 4](./week4.md)
+
+# Week 1 - System Setup and Environment Verification
 
 ## 1. Introduction
 
-This week we set up the IDE's and downloaded the required libraries we would nee to interface with the pi. We have chosen to use python in VS code
-
-[Write a short paragraph here.]
+This week focused on setting up the development environment and getting started with programming the Raspberry Pi Pico. The main goal was to successfully upload and run a basic LED blinking program to verify that the development tools and microcontroller were working correctly.
 
 ## 2. Design Summary
 
-Python makes it very easy to set up basic programs like blinking an LED, much simpler then ardinou IDE so it was no problem at all * this is weak, update
+Two development environments were explored: Arduino IDE and Visual Studio Code using the Raspberry Pi Pico extension. A basic LED blinking program was created to test GPIO functionality and verify communication between the computer and the Raspberry Pi Pico.
 
-[Summarize your work here and add links to supporting files.]
+VS Code was also configured with the Pico extension and CMake to build and upload programs to the microcontroller.
 
 ## 3. Testing and Results
 
-Describe how you tested the development environment and LED program. State the observed results and whether the tests were successful. Include a photo, screenshot, short video, or link to supporting evidence.
+The LED blinking program was successfully uploaded and tested on the Raspberry Pi Pico. The onboard LED blinked as expected, confirming that the microcontroller was powered, the development environment was configured correctly, and the program was running.
 
-[Describe your tests, actual results, and evidence here.]
+<!-- Add image: ![Raspberry Pi Pico LED test](path/to/image.png) -->
 
 ## 4. Challenges and Solutions
 
-No issues encountered
-
-[Briefly describe challenges and how they were handled.]
+One of the main challenges was configuring CMake for the Raspberry Pi Pico development environment. Another challenge was understanding how to upload programs using the BOOTSEL button and connect the Pico in bootloader mode. These issues were addressed by reviewing the setup process and testing different programming and upload methods.
 
 ## 5. Individual Contributions
 
-For each group member, state the specific tasks completed and provide a link or other evidence of their contribution. Use short bullet points; no table is required.
-
-- **[Member 1]:** [Tasks and evidence]
-- **[Member 2]:** [Tasks and evidence]
-- **[Member 3]:** [Tasks and evidence]
+- **Laith:** Set up the development environments, configured the Raspberry Pi Pico, and implemented and tested the LED blinking program.
 
 ## 6. Next Steps
 
-Summarize the work planned for the I²S audio interfaces in Week 2.
-
-[Briefly list the next tasks.]
+Week 2 will focus on exploring the I²S audio interface and learning how to configure and use the Raspberry Pi Pico's Programmable Input/Output (PIO) state machines. The goal is to understand how these features can be implemented and integrated into the project.
