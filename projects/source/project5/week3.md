@@ -13,6 +13,40 @@ This week focused on integrating the speaker into the circuit and getting audio 
 
 We connected the speaker to the circuit and configured the Raspberry Pi Pico to process the microphone audio data and send it to the speaker. This allowed us to establish an audio path from the microphone input to the speaker output.
 
+```mic = I2S(
+  0,
+  sck=machine.Pin(14),
+  ws=machine.Pin(15),   # must be SCK + 1 on RP2
+  sd=machine.Pin(10),
+  mode=I2S.RX,
+  bits=BITS,
+  format=I2S.MONO,
+  rate=SAMPLE_RATE,
+  ibuf=8192
+)```
+
+first we define the mic I2S pins and parameters. Important parts to consider are the mono audio format and the number of bits per sample, In this case its 32.
+
+Then we will create the buffer ```buf = array.array('i', [0] * N)  # 32-bit signed samples``` Its a 256 sample block.
+
+Next, we pass the buffer to our amplify function along with the number of samples, n // 4. Since readinto returns the number of bytes read and each sample is 4 bytes, dividing by 4 gives the sample count.
+
+The microphone outputs 24-bit audio stored within the 32-bit sample. The sample is first shifted to the right which removes the 8 bits of padding; this creates 8 copies of the sign bit inwards from the MSB. Next to amplify the signal we shift the sample towards the MSB by ```GAIN_SHIFT```. This increases the volume of the audio by 8 times as its value increases by 2^3. If we just applied the amplification shift in the first place the audio would either: have its MSB's clipped or turn the audio sample into a 35 bit value which would cause even more issues.
+
+```try:
+  while True:
+    n = mic.readinto(buf)
+    if n > 0:
+      amplify(buf, n // 4, GAIN_SHIFT)
+      spk.write(mv[:n // 4])```
+
+
+We use our amplify function which shifts the bits contained within the 32 bit sample towards the MSB. This increases the volume of the samples
+
+Finally, we write the contents of if the buffer to the speaker
+
+
+
 ## 3. Testing and Results
 
 We successfully got the speaker to play the audio captured by the microphone. This confirmed that both the microphone input and speaker output were working together, allowing the system to capture and reproduce audio through the circuit.
@@ -22,6 +56,8 @@ We successfully got the speaker to play the audio captured by the microphone. Th
 ## 4. Challenges and Solutions
 
 One of the main challenges was configuring the speaker output and ensuring that the audio data from the microphone was correctly transferred for playback. We addressed this by testing the audio input and output separately before integrating them into one system.
+
+We also experienced issues with cracking and popping within the playback. This was caused by unnecessary gain and improper shifting. We fixed this, as explained earlier by shifting the sample 8 bits towards the LSB as mentioned earlier
 
 ## 5. Individual Contributions
 
@@ -39,7 +75,7 @@ The following MicroPython code configures the Raspberry Pi Pico to receive audio
 import machine
 import micropython
 import array
-from machine import I2S
+I2S
 
 SAMPLE_RATE = 16000
 BITS = 32
