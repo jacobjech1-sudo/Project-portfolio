@@ -31,7 +31,9 @@ Then we will create the buffer ```buf = array.array('i', [0] * N)  # 32-bit sign
 
 Next, we pass the buffer to our amplify function along with the number of samples, n // 4. Since readinto returns the number of bytes read and each sample is 4 bytes, dividing by 4 gives the sample count.
 
-The microphone outputs 24-bit audio stored within the 32-bit sample. The sample is first shifted to the right which removes the 8 bits of padding; this creates 8 copies of the sign bit inwards from the MSB. Next to amplify the signal we shift the sample towards the MSB by ```GAIN_SHIFT```. This increases the volume of the audio by 8 times as its value increases by 2^3. If we just applied the amplification shift in the first place the audio would either: have its MSB's clipped or turn the audio sample into a 35 bit value which would cause even more issues.
+The microphone outputs 24-bit audio stored within the 32-bit sample. The sample is first shifted to the right which removes the 8 bits of padding; this creates 8 copies of the sign bit inwards from the MSB. Next to amplify the signal we shift the sample towards the MSB by```GAIN_SHIFT```.
+
+This increases the volume of the audio by 8 times as its value increases by 2^3. If we just applied the amplification shift in the first place the audio would either: have its MSB's clipped or turn the audio sample into a 35 bit value which would cause even more issues.
 
 ```try:
   while True:
