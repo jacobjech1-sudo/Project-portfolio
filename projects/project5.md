@@ -39,4 +39,4 @@ Update each page along with weekly milestone demonstration.
 - **Demonstration video:** [Week 1](source/project5/IMG_5070.mov)
 - **Source code:** We have multiple versions of the code, so it is contained within each week's markdown files
 
-> Keep descriptions brief and link to supporting evidence. A separate formal report is not required. The VHDL/FPGA documentation instructions for Projects 1–4 do not apply to this project.
+
