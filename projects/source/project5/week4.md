@@ -18,6 +18,15 @@ After this they are run through 2 consecutive allpass filters
 
 Together the comb filters add delay and the all-pass filters which combines the echo in one nice smooth sounding reverb.
 
+Due to issues that are mentioned in Challenges and Solutions we used a premade melody to test and demonstrate the reverb effect. 
+
+```G4, A4, C5, D5, E5, G5, R = 392, 440, 523, 587, 659, 784, 0
+
+MELODY = [(E5, 1), (G5, 1), (C5, 2), (R, 2), (D5, 1), (E5, 1), (G4, 2), (R, 2), (A4, 1), (C5, 1), (E5, 1), (D5, 1), (C5, 2), (R, 2), (G4, 4), (R, 17)]
+
+```
+To make the melody we begin by defining its notes and 
+
 ## 3. Testing and Results
 
 We successfully implemented and tested the reverb effect. The speaker was able to reproduce the microphone audio with the added reverb effect, With some issues to be mentioned later in the challenges and solutions section
