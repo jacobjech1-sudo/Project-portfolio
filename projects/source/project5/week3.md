@@ -55,7 +55,7 @@ Finally, we write the contents of if the buffer to the speaker
 
 We successfully got the speaker to play the audio captured by the microphone. This confirmed that both the microphone input and speaker output were working together, allowing the system to capture and reproduce audio through the circuit.
 
-<!-- Add image: ![Speaker audio playback testing](path/to/image.png) -->
+<img width="3024" height="4032" alt="IMG_3999" src="https://github.com/user-attachments/assets/f9984469-9427-4fde-b697-2ac2762cdfd9" />
 
 ## 4. Challenges and Solutions
 
