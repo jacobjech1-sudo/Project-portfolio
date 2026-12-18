@@ -1,7 +1,7 @@
 # Project 5 – Embedded Systems – Audio Project
 
-**Application:** [Application name]  
-**Group members:** Laith Karmout
+**Application:** Reverberator 
+**Group members:** Laith Karmout, Jacob Jech
 **Microcontroller:** RP2040  
 
 ## Project Overview
@@ -35,11 +35,8 @@ Update each page along with weekly milestone demonstration.
   to add the reverb effect, live. Due to this realization we decided to just have the reverb added to a static melody. The system plays a short melody, pauses to proccess the reverb. Then plays back the melody with the added effect
 - **Key test results:** Due to the previously mentioned issues the tests were not able to be run properly.
 
-
 ## Final Deliverables
-- **Demonstration video:** (source/project5/week1.md)
-- **Source code:** [Link to code folder]
-- **Hardware diagrams:** [Link to diagrams]
-- **Supporting documentation and test results:** [Link to files]
+- **Demonstration video:** [Week 1](source/project5/IMG_5070.mov)
+- **Source code:** We have multiple versions of the code, so it is contained within each week's markdown files
 
 > Keep descriptions brief and link to supporting evidence. A separate formal report is not required. The VHDL/FPGA documentation instructions for Projects 1–4 do not apply to this project.
