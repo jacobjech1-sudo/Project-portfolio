@@ -41,7 +41,8 @@ This increases the volume of the audio by 8 times as its value increases by 2^3.
     n = mic.readinto(buf)
     if n > 0:
       amplify(buf, n // 4, GAIN_SHIFT)
-      spk.write(mv[:n // 4])```
+      spk.write(mv[:n // 4])
+```
 
 
 We use our amplify function which shifts the bits contained within the 32 bit sample towards the MSB. This increases the volume of the samples
