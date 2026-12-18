@@ -23,7 +23,8 @@ We connected the speaker to the circuit and configured the Raspberry Pi Pico to 
   format=I2S.MONO,
   rate=SAMPLE_RATE,
   ibuf=8192
-)```
+)
+```
 
 first we define the mic I2S pins and parameters. Important parts to consider are the mono audio format and the number of bits per sample, In this case its 32.
 
