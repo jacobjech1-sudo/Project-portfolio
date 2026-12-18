@@ -21,11 +21,16 @@ After soldering and assembling the components, we successfully tested the microp
 
 ## 4. Challenges and Solutions
 
-One of the main challenges was assembling and soldering the microphone components and ensuring the connections were correct. We also had to configure the communication interface and verify that the received audio samples were being displayed correctly. These issues were addressed through circuit testing and adjustments to the program.
+One of the main challenges was assembling and soldering the microphone components and ensuring the connections were correct. We had some mix ups with the microphones I2S pins. 
+
+We also had to configure the communication interface and verify that the received audio samples were being displayed correctly.  It did prove hard to trouble-shoot as the samples we were seeing were just raw values, we couldn't tell whether they were correct or not. These issues were addressed through circuit testing and adjustments to the program.
+
 
 ## 5. Individual Contributions
 
-- **Our Team:** Soldered and assembled the microphone circuit, configured the Raspberry Pi Pico to read microphone data, and successfully displayed the received audio samples in the serial terminal.
+- **Laith** configured the Raspberry Pi Pico to read microphone data, and successfully displayed the received audio samples in the serial terminal.
+  
+- **jacob** Soldered and assembled the microphone circuit
 
 ## 6. Next Steps
 
