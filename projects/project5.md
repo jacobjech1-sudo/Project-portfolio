@@ -24,9 +24,9 @@ Update each page along with weekly milestone demonstration.
 | Week | Milestone | Documentation |
 |---|---|---|
 | 1 | System Design and Environment Setup | [Week 1](source/project5/week1.md) |
-| 2 | Audio Interface Development | [Week 2](project5/week2.md) |
-| 3 | Audio Sampling and Basic DSP | [Week 3](project5/week3.md) |
-| 4 | Application Development | [Week 4](project5/week4.md) |
+| 2 | Audio Interface Development | [Week 2](source/project5/week2.md) |
+| 3 | Audio Sampling and Basic DSP | [Week 3](source/project5/week3.md) |
+| 4 | Application Development | [Week 4](source/project5/week4.md) |
 | 5&6 | Integration and Testing | [see info below] |
 
 ## Final System and Results
@@ -37,7 +37,7 @@ Update each page along with weekly milestone demonstration.
 
 
 ## Final Deliverables
-- **Demonstration video:** [Link to video]
+- **Demonstration video:** (source/project5/week1.md)
 - **Source code:** [Link to code folder]
 - **Hardware diagrams:** [Link to diagrams]
 - **Supporting documentation and test results:** [Link to files]
