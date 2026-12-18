@@ -30,9 +30,11 @@ Update each page along with weekly milestone demonstration.
 | 5&6 | Integration and Testing | [see info below] |
 
 ## Final System and Results
-- **Final functionality:** [Briefly describe what works in the completed system.]
-- **Key test results:** [Summarize the main findings and link to detailed evidence.]
-- **Limitations:** [Identify any remaining issues.]
+- **Final functionality:**
+  The final functionality of the system is unfortunately limited, we discovered late into the project that reverb is a computationally demanding process to run. It became clear the Pico was just not powerful enough
+  to add the reverb effect, live. Due to this realization we decided to just have the reverb added to a static melody. The system plays a short melody, pauses to proccess the reverb. Then plays back the melody with the added effect
+- **Key test results:** Due to the previously mentioned issues the tests were not able to be run properly.
+
 
 ## Final Deliverables
 - **Demonstration video:** [Link to video]
