@@ -36,7 +36,7 @@ Update each page along with weekly milestone demonstration.
 - **Key test results:** Due to the previously mentioned issues the tests were not able to be run properly.
 
 ## Final Deliverables
-- **Demonstration video:** [Week 1](source/project5/IMG_5070.mov)
+- **Demonstration video:** [Demo Video](source/project5/IMG_5070.mov)
 - **Source code:** We have multiple versions of the code, so it is contained within each week's markdown files
 
 
