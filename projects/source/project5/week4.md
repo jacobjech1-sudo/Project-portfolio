@@ -25,7 +25,22 @@ Due to issues that are mentioned in Challenges and Solutions we used a premade m
 MELODY = [(E5, 1), (G5, 1), (C5, 2), (R, 2), (D5, 1), (E5, 1), (G4, 2), (R, 2), (A4, 1), (C5, 1), (E5, 1), (D5, 1), (C5, 2), (R, 2), (G4, 4), (R, 17)]
 
 ```
-To make the melody we begin by defining its notes and 
+To make the melody we begin by defining the frequencies for the notes we will use + R which is defined to have a frequency of 0Hz. 
+
+Next the melody is constructed into a list of (frequency/note , amount of beats)
+
+Finally the melody is passed to a function build_song, which has some hardcoded parameters such as the number of samples per second. The length of a beat is 150ms
+
+After this a song array is constructed with a length of ```sum(b for _, b in melody) * beat * rate // 1000 * 2```
+
+This is the total number of beats, converted to milliseconds, then to samples, then multiplied by 2 because each sample takes 2 bytes.
+
+The song array packed using the function below
+
+```struct.pack_into("<h", song, k, x)```
+
+This packs the sample x as a signed 16bit int in little endian byte order (LSByte first) at byte position k. After each sample k is incremented by 2 to move to the next free slot
+
 
 ## 3. Testing and Results
 
