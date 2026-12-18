@@ -47,14 +47,21 @@ This packs the sample x as a signed 16bit int in little endian byte order (LSByt
 We successfully implemented and tested the reverb effect. The speaker was able to reproduce the microphone audio with the added reverb effect, With some issues to be mentioned later in the challenges and solutions section
 
 
-<!-- Add image: ![Reverb audio testing](path/to/image.png) -->
+
+
+https://github.com/user-attachments/assets/b90e65d4-cf9b-4f73-a7ba-14468bfba4cb
+
+In this video it first plays the regular melody, then plays the melody with reverb. There is a significant delay as its quite intensive to add reverb.
 
 ## 4. Challenges and Solutions
 
 We worked on adjusting the audio processing to achieve the desired reverb effect while maintaining continuous audio playback.
 
-We had consistent issues with our microphone so decided for demonstration purposes we hard coded an audio melody in and ran that
-through the reverb effect. 
+We had consistent issues with our microphone so decided for demonstration purposes we hard coded an audio melody in and ran that through the reverb effect. 
+
+The issue we mainly faced was that the pico was simply not powerful enough to proccess the audio live, or even delayed.  its quality would have to be significantly reduced to make it live, at which point it cant even really be determined whether or not reverb has been added
+
+Noise and feedback were also significant issues but due to the weakness of the pico we decided to just use a hardcoded melody for the reverb demonstration.
 
 
 
@@ -66,7 +73,7 @@ through the reverb effect.
 
 We will continue testing and refining the audio processing to improve the overall sound quality and system performance.
 
-We would also like to get the microphone working properly so that we can demonstrate that reverb is working effectively
+We would also like to get the microphone working properly so that we can demonstrate that reverb is working effectively. This would most likely involve having to use a more powerful board like a ESP32-S3 which has a lot more ram and a much fast dual core proccessor
 
 ## 7. Code Implementation
 
